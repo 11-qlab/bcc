@@ -56,14 +56,29 @@ def required_pseudos(workdir: Path, prefix: str) -> list[str]:
     return names
 
 
-def run_step(cmd: list[str], stdin_path: Path, stdout_path: Path, label: str) -> bool:
+def diagnose(text: str) -> list[str]:
+    """Pull the lines that actually explain a failure, not just the tail."""
+    hits = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if "Error in routine" in stripped or stripped.startswith("%%%%"):
+            hits.append(stripped)
+    if hits:
+        return hits[:8]
+    return [line.strip() for line in text.strip().splitlines()[-8:]]
+
+
+def run_step(
+    cmd: list[str], stdin_path: Path, stdout_path: Path, label: str, workdir: Path
+) -> bool:
     print(f"  -> {label}: {' '.join(cmd)} < {stdin_path.name}")
     with stdin_path.open() as fin, stdout_path.open("w") as fout:
-        proc = subprocess.run(cmd, stdin=fin, stdout=fout, stderr=subprocess.STDOUT)
+        # cwd=workdir so the input's relative pseudo_dir and outdir resolve
+        subprocess.run(cmd, stdin=fin, stdout=fout, stderr=subprocess.STDOUT, cwd=workdir)
     text = stdout_path.read_text(errors="replace")
     if "JOB DONE" not in text:
-        print(f"  [!] {label} did not finish. Last lines of {stdout_path.name}:")
-        for line in text.strip().splitlines()[-6:]:
+        print(f"  [!] {label} failed. {stdout_path.name} says:")
+        for line in diagnose(text):
             print(f"      {line}")
         return False
     return True
@@ -109,7 +124,7 @@ def main() -> int:
         (["bands.x"], f"{prefix}_bands_pp.in", f"{prefix}_bands_pp.out", "bands.x"),
     ]
     for cmd, inp, outp, label in steps:
-        if not run_step(cmd, workdir / inp, workdir / outp, label):
+        if not run_step(cmd, workdir / inp, workdir / outp, label, workdir):
             return 4
 
     gnu = workdir / f"{prefix}.bands.dat.gnu"
@@ -124,7 +139,7 @@ def main() -> int:
     cbm = int(abs(bands[occupied][:, 1] - gap["cbm_ev"]).argmin())
     vbm = int(abs(bands[occupied - 1][:, 1] - gap["vbm_ev"]).argmin())
     m_e = qe.effective_mass(bands[occupied], cbm, k_scale)
-    m_h = qe.effective_mass(bands[occupied - 1], vbm, k_scale)
+    m_h = qe.effective_mass(bands[occupied - 1], vbm, k_scale, hole=True)
 
     result = {
         "material": args.material,

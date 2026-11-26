@@ -38,5 +38,4 @@ qe-inputs:
 	$(PY) scripts/qe_inputs.py
 
 qe-check:
-	$(PY) scripts/run_qe.py si --check
-	$(PY) scripts/run_qe.py mos2 --check
+	@rc=0; $(PY) scripts/run_qe.py si --check || rc=1; $(PY) scripts/run_qe.py mos2 --check || rc=1; exit $$rc

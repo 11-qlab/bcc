@@ -75,22 +75,35 @@ def effective_mass(
     index: int,
     k_scale: float,
     window: int = 3,
+    hole: bool = False,
 ) -> float:
     """m*/m0 from a parabolic fit around point `index` of one band.
 
     `k_scale` converts the file's k units into 1/m (for QE .gnu output that
     is 2*pi/a with a in metres). E is in eV in the file and J internally.
     """
-    lo = max(0, index - window)
-    hi = min(len(band), index + window + 1)
+    n = len(band)
+    lo, hi = index - window, index + window + 1
+    # At a band edge or a k-path junction the symmetric window straddles a
+    # cusp, and the parabola fit then measures the kink instead of the band.
+    # Fall back to a one-sided window on whichever side has room.
+    if lo < 0:
+        lo, hi = index, min(n, index + 2 * window + 1)
+    elif hi > n:
+        hi = n
+        lo = max(0, n - (2 * window + 1))
+
     # fit in eV vs 1/nm: keeps the design matrix well conditioned
     k_per_nm = band[lo:hi, 0] * k_scale / 1e9
     e_ev = band[lo:hi, 1]
     if k_per_nm.size < 3:
         raise ValueError("need at least three k points for a curvature fit")
     curvature_ev_nm2 = 2.0 * np.polyfit(k_per_nm, e_ev, 2)[0]
+    if hole:
+        # a valence band curves downwards; the hole mass is the magnitude
+        curvature_ev_nm2 = -curvature_ev_nm2
     if curvature_ev_nm2 <= 0:
-        return float("inf")                       # hole-like curvature
+        return float("inf")
     curvature_j_m2 = curvature_ev_nm2 * E_CHARGE * 1e-18   # nm^2 -> m^2
     return float(HBAR**2 / (curvature_j_m2 * M_E))
 
@@ -98,3 +111,40 @@ def effective_mass(
 def k_scale_from_lattice(a_metres: float) -> float:
     """QE .gnu k axis is in units of 2*pi/a; this returns 1/m per unit."""
     return 2.0 * np.pi / a_metres
+
+
+def cell_vectors(ibrav: int, a_bohr: float, c_over_a: float = 1.0) -> np.ndarray:
+    """Real-space lattice vectors for the two Bravais types used here."""
+    a = a_bohr
+    if ibrav == 2:                      # fcc, Si
+        return np.array(
+            [[-a / 2, 0.0, a / 2], [0.0, a / 2, a / 2], [-a / 2, a / 2, 0.0]]
+        )
+    if ibrav == 4:                      # hexagonal, MoS2 slab
+        c = a * c_over_a
+        return np.array(
+            [[a, 0.0, 0.0], [-a / 2, a * np.sqrt(3) / 2, 0.0], [0.0, 0.0, c]]
+        )
+    raise ValueError(f"ibrav {ibrav} not supported by the geometry check")
+
+
+def min_interatomic_distance(
+    positions: np.ndarray, cell: np.ndarray, images: int = 1
+) -> tuple[float, tuple[int, int]]:
+    """Shortest distance between any two atoms, including periodic images."""
+    n = len(positions)
+    best = (np.inf, (0, 1))
+    shifts = [
+        np.array([i, j, k], dtype=float)
+        for i in range(-images, images + 1)
+        for j in range(-images, images + 1)
+        for k in range(-images, images + 1)
+    ]
+    for i in range(n):
+        for j in range(i + 1, n):
+            delta = positions[j] - positions[i]
+            for shift in shifts:
+                d = np.linalg.norm(delta + shift @ cell)
+                if d < best[0]:
+                    best = (float(d), (i, j))
+    return best

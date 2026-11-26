@@ -39,7 +39,7 @@ def main() -> None:
         m_e = float("nan")
         print(f"[!] electron mass fit failed: {exc}", file=sys.stderr)
     try:
-        m_h = qe.effective_mass(bands[args.occupied - 1], vbm_index, k_scale, args.window)
+        m_h = qe.effective_mass(bands[args.occupied - 1], vbm_index, k_scale, args.window, hole=True)
     except ValueError as exc:
         m_h = float("nan")
         print(f"[!] hole mass fit failed: {exc}", file=sys.stderr)

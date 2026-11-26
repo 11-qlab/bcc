@@ -1,0 +1,240 @@
+[1795725323.670602] [kali:31164:0]             sys.c:481  UCX  ERROR failed to open /proc/sys/kernel/shmmax: No such file or directory
+[1795725323.670683] [kali:31164:0]             sys.c:794  UCX  WARN  failed to read /proc/sys/kernel/shmmax:No such file or directory
+[1795725323.670719] [kali:31164:0]             sys.c:481  UCX  ERROR failed to open /proc/sys/kernel/shmmax: No such file or directory
+[1795725323.670725] [kali:31164:0]             sys.c:794  UCX  WARN  failed to read /proc/sys/kernel/shmmax:No such file or directory
+[1795725323.670731] [kali:31164:0]             sys.c:481  UCX  ERROR failed to open /proc/sys/kernel/shmmax: No such file or directory
+[1795725323.670734] [kali:31164:0]             sys.c:794  UCX  WARN  failed to read /proc/sys/kernel/shmmax:No such file or directory
+
+     Program PWSCF v.6.7MaX starts on 26Nov2026 at 20:35:25 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     1 processors
+
+     MPI processes distributed on     1 nodes
+     Waiting for input...
+     Reading input from standard input
+
+     Current dimensions of program PWSCF are:
+     Max number of different atomic species (ntypx) = 10
+     Max number of k-points (npk) =  40000
+     Max angular momentum in pseudopotentials (lmaxx) =  3
+
+     Atomic positions and unit cell read from directory:
+     ./tmp/mos2.save/
+     Atomic positions from file used, from input discarded
+
+     file Mo.pbe-spn-kjpaw_psl.1.0.0.UPF: wavefunction(s)  4S 4D renormalized
+     file S.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  3S 3P renormalized
+
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+
+     G-vector sticks info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Sum         439     439    139                47663    47663    8087
+
+
+
+     bravais-lattice index     =            4
+     lattice parameter (alat)  =       5.9720  a.u.
+     unit-cell volume          =    1167.5991 (a.u.)^3
+     number of atoms/cell      =            3
+     number of atomic types    =            2
+     number of electrons       =        26.00
+     number of Kohn-Sham states=           16
+     kinetic-energy cutoff     =      45.0000  Ry
+     charge density cutoff     =     180.0000  Ry
+     Exchange-correlation= SLA  PW   PBX  PBC
+                           (   1   4   3   4   0   0   0)
+
+     celldm(1)=   5.972000  celldm(2)=   0.000000  celldm(3)=   6.330000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (   1.000000   0.000000   0.000000 )  
+               a(2) = (  -0.500000   0.866025   0.000000 )  
+               a(3) = (   0.000000   0.000000   6.330000 )  
+
+     reciprocal axes: (cart. coord. in units 2 pi/alat)
+               b(1) = (  1.000000  0.577350 -0.000000 )  
+               b(2) = (  0.000000  1.154701  0.000000 )  
+               b(3) = (  0.000000 -0.000000  0.157978 )  
+
+
+     PseudoPot. # 1 for Mo read from file:
+     ./pseudo/Mo.pbe-spn-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 4396e0c640fcce5c25f020efccf1ab12
+     Pseudo is Projector augmented-wave + core cor, Zval = 14.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1229 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 2 for S  read from file:
+     ./pseudo/S.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: fb45dfebcf3e72a4e1bd4a866ec2e262
+     Pseudo is Projector augmented-wave + core cor, Zval =  6.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1151 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     atomic species   valence    mass     pseudopotential
+        Mo            14.00    95.95000     Mo( 1.00)
+        S              6.00    32.06000     S ( 1.00)
+
+      4 Sym. Ops. (no inversion) found
+
+
+
+   Cartesian axes
+
+     site n.     atom                  positions (alat units)
+         1           Mo  tau(   1) = (  -0.0000500   0.5773791   3.1650000  )
+         2           S   tau(   2) = (   0.5000500   0.2886463   2.6617650  )
+         3           S   tau(   3) = (   0.5000500   0.2886463   3.6682350  )
+
+     number of k points=     8
+                       cart. coord. in units 2pi/alat
+        k(    1) = (   0.3166670   0.5484833   0.0000000), wk =   0.2500000
+        k(    2) = (   0.3214290   0.5567314   0.0000000), wk =   0.2500000
+        k(    3) = (   0.3261900   0.5649777   0.0000000), wk =   0.2500000
+        k(    4) = (   0.3309520   0.5732257   0.0000000), wk =   0.2500000
+        k(    5) = (   0.3357140   0.5814737   0.0000000), wk =   0.2500000
+        k(    6) = (   0.3404760   0.5897217   0.0000000), wk =   0.2500000
+        k(    7) = (   0.3452380   0.5979698   0.0000000), wk =   0.2500000
+        k(    8) = (   0.3500000   0.6062178   0.0000000), wk =   0.2500000
+
+     Dense  grid:    47663 G-vectors     FFT dimensions: (  25,  25, 162)
+
+     Estimated max dynamical RAM per process >     160.33 MB
+
+     Check: negative core charge=   -0.000002
+
+     The potential is recalculated from file :
+     ./tmp/mos2.save/charge-density
+
+
+     negative rho (up, down):  4.714E-03 0.000E+00
+     Starting wfcs are   18 randomized atomic wfcs
+     Checking if some PAW data can be deallocated... 
+
+     Band Structure Calculation
+     Davidson diagonalization with overlap
+
+     ethr =  3.85E-11,  avg # of iterations = 31.9
+
+     total cpu time spent up to now is       55.5 secs
+
+     End of band structure calculation
+
+          k = 0.3167 0.5485 0.0000 (  5900 PWs)   bands (ev):
+
+   -61.7025 -35.9695 -35.9125 -35.8179 -12.7673 -12.7461  -6.2439  -5.5633
+    -4.8535  -4.3716  -3.8308  -3.0893  -0.8962   0.9586   2.0602   2.5983
+
+          k = 0.3214 0.5567 0.0000 (  5896 PWs)   bands (ev):
+
+   -61.7024 -35.9667 -35.9164 -35.8177 -12.7619 -12.7432  -6.2532  -5.5272
+    -4.8934  -4.3808  -3.8181  -3.1049  -0.8821   0.9431   2.0546   2.6139
+
+          k = 0.3262 0.5650 0.0000 (  5904 PWs)   bands (ev):
+
+   -61.7024 -35.9645 -35.9194 -35.8176 -12.7585 -12.7413  -6.2593  -5.4992
+    -4.9234  -4.3874  -3.8095  -3.1153  -0.8728   0.9326   2.0506   2.6242
+
+          k = 0.3310 0.5732 0.0000 (  5910 PWs)   bands (ev):
+
+   -61.7023 -35.9632 -35.9210 -35.8176 -12.7568 -12.7403  -6.2623  -5.4837
+    -4.9396  -4.3909  -3.8052  -3.1205  -0.8681   0.9273   2.0485   2.6293
+
+          k = 0.3357 0.5815 0.0000 (  5906 PWs)   bands (ev):
+
+   -61.7023 -35.9631 -35.9210 -35.8176 -12.7568 -12.7403  -6.2624  -5.4837
+    -4.9396  -4.3909  -3.8052  -3.1204  -0.8681   0.9274   2.0485   2.6293
+
+          k = 0.3405 0.5897 0.0000 (  5906 PWs)   bands (ev):
+
+   -61.7024 -35.9645 -35.9193 -35.8176 -12.7584 -12.7412  -6.2595  -5.4996
+    -4.9240  -4.3864  -3.8093  -3.1155  -0.8725   0.9326   2.0509   2.6246
+
+          k = 0.3452 0.5980 0.0000 (  5900 PWs)   bands (ev):
+
+   -61.7024 -35.9670 -35.9162 -35.8177 -12.7615 -12.7429  -6.2539  -5.5289
+    -4.8969  -4.3760  -3.8171  -3.1063  -0.8808   0.9427   2.0559   2.6154
+
+          k = 0.3500 0.6062 0.0000 (  5906 PWs)   bands (ev):
+
+   -61.7025 -35.9704 -35.9119 -35.8179 -12.7659 -12.7454  -6.2457  -5.5680
+    -4.8638  -4.3577  -3.8279  -3.0934  -0.8927   0.9573   2.0637   2.6020
+
+     Writing output data file ./tmp/mos2.save/
+
+     init_run     :      2.32s CPU      5.49s WALL (       1 calls)
+     electrons    :     44.84s CPU     49.32s WALL (       1 calls)
+
+     Called by init_run:
+     wfcinit      :      0.00s CPU      0.00s WALL (       1 calls)
+     potinit      :      0.96s CPU      1.66s WALL (       1 calls)
+     hinit0       :      0.89s CPU      0.90s WALL (       1 calls)
+
+     Called by electrons:
+     c_bands      :     44.84s CPU     49.32s WALL (       1 calls)
+     v_of_rho     :      0.09s CPU      0.24s WALL (       1 calls)
+     newd         :      0.43s CPU      2.76s WALL (       1 calls)
+     PAW_pot      :      0.86s CPU      1.40s WALL (       1 calls)
+
+     Called by c_bands:
+     init_us_2    :      0.11s CPU      0.09s WALL (       8 calls)
+     cegterg      :     42.19s CPU     46.12s WALL (      16 calls)
+
+     Called by *egterg:
+     cdiaghg      :      0.40s CPU      0.59s WALL (     263 calls)
+     h_psi        :     29.41s CPU     33.91s WALL (     279 calls)
+     s_psi        :      3.41s CPU      2.27s WALL (     279 calls)
+     g_psi        :      0.56s CPU      0.47s WALL (     255 calls)
+
+     Called by h_psi:
+     h_psi:calbec :      2.31s CPU      3.87s WALL (     279 calls)
+     vloc_psi     :     22.89s CPU     26.38s WALL (     279 calls)
+     add_vuspsi   :      4.06s CPU      3.54s WALL (     279 calls)
+
+     General routines
+     calbec       :      2.31s CPU      3.87s WALL (     279 calls)
+     fft          :      0.04s CPU      0.09s WALL (      12 calls)
+     fftw         :     20.32s CPU     23.57s WALL (    5972 calls)
+     davcio       :      0.03s CPU      0.02s WALL (      16 calls)
+
+     Parallel routines
+
+     PWSCF        :     47.71s CPU     55.65s WALL
+
+
+   This run was terminated on:  20:36:21  26Nov2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

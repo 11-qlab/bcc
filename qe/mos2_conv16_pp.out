@@ -1,0 +1,58 @@
+[1795725494.967970] [kali:32145:0]             sys.c:481  UCX  ERROR failed to open /proc/sys/kernel/shmmax: No such file or directory
+[1795725494.968055] [kali:32145:0]             sys.c:794  UCX  WARN  failed to read /proc/sys/kernel/shmmax:No such file or directory
+[1795725494.968094] [kali:32145:0]             sys.c:481  UCX  ERROR failed to open /proc/sys/kernel/shmmax: No such file or directory
+[1795725494.968100] [kali:32145:0]             sys.c:794  UCX  WARN  failed to read /proc/sys/kernel/shmmax:No such file or directory
+[1795725494.968106] [kali:32145:0]             sys.c:481  UCX  ERROR failed to open /proc/sys/kernel/shmmax: No such file or directory
+[1795725494.968109] [kali:32145:0]             sys.c:794  UCX  WARN  failed to read /proc/sys/kernel/shmmax:No such file or directory
+
+     Program BANDS v.6.7MaX starts on 26Nov2026 at 20:38:16 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     1 processors
+
+     MPI processes distributed on     1 nodes
+
+     Reading xml data from directory:
+
+     ./tmp/mos2.save/
+     file Mo.pbe-spn-kjpaw_psl.1.0.0.UPF: wavefunction(s)  4S 4D renormalized
+     file S.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  3S 3P renormalized
+
+     IMPORTANT: XC functional enforced from input :
+     Exchange-correlation= PBE
+                           (   1   4   3   4   0   0   0)
+     Any further DFT definition will be discarded
+     Please, verify this is what you really want
+
+
+     G-vector sticks info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Sum         439     439    139                47663    47663    8087
+
+
+     Check: negative core charge=   -0.000002
+
+     negative rho (up, down):  4.714E-03 0.000E+00
+     Reading collected, re-writing distributed wavefunctions
+     high-symmetry point:  0.3167 0.5485 0.0000   x coordinate   0.0000
+     high-symmetry point:  0.3500 0.6062 0.0000   x coordinate   0.0667
+
+     Plottable bands (eV) written to file mos2_conv16.bands.dat.gnu
+     Bands written to file mos2_conv16.bands.dat
+
+     BANDS        :      2.83s CPU      3.46s WALL
+
+
+   This run was terminated on:  20:38:20  26Nov2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=
