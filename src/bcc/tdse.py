@@ -190,3 +190,8 @@ def populations(psi: np.ndarray, basis: np.ndarray, dx: float) -> np.ndarray:
     """Overlap probabilities of psi on each row of basis."""
     amps = np.array([np.vdot(row, psi) for row in basis]) * dx
     return np.abs(amps) ** 2
+
+
+def quartic(w: float, lam: float) -> Callable[[np.ndarray], np.ndarray]:
+    """Anharmonic trap V = w^2 x^2 / 2 + lam x^4 (a.u.)."""
+    return lambda x: 0.5 * w * w * x * x + lam * x**4

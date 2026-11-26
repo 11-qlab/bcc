@@ -14,9 +14,9 @@ Build and validate a solver for electrons driven by optical fields.
 **Exit criterion:** propagator reproduces an analytic solution to < 1e-3
 relative error with norm conserved to < 1e-6. *Met: 1.3e-7 and 4e-12.*
 
-**Next step:** replace the harmonic trap with an anharmonic (quartic) trap so
-the system is genuinely two-level, and recover Rabi flopping rather than
-coherent displacement.
+**Stage 1b (done):** quartic anharmonic trap, `scripts/stage1b_rabi.py`.
+Rabi flopping recovered: P1 = 0.986 after a pi-pulse with P2 = 9e-5, where
+the harmonic trap gave P1 = 0.27. Detuning by 120 THz drops P1 to 0.012.
 
 ## Stage 2 — Candidate materials
 
