@@ -1,0 +1,62 @@
+# Roadmap
+
+Five stages. Each has an exit criterion that is a measurement, not a feeling.
+
+## Stage 1 — Computational physics  *(implemented)*
+
+Build and validate a solver for electrons driven by optical fields.
+
+- Time-dependent Schrodinger equation (done: `src/bcc/tdse.py`)
+- Time-dependent DFT — planned, needs `gpaw` or `octopus`
+- Semiconductor Bloch equations — planned
+- Maxwell-Schrodinger coupling — planned
+
+**Exit criterion:** propagator reproduces an analytic solution to < 1e-3
+relative error with norm conserved to < 1e-6. *Met: 1.3e-7 and 4e-12.*
+
+**Next step:** replace the harmonic trap with an anharmonic (quartic) trap so
+the system is genuinely two-level, and recover Rabi flopping rather than
+coherent displacement.
+
+## Stage 2 — Candidate materials
+
+Screen graphene, TMDCs, topological insulators, silicon and plasmonic
+nanostructures on four axes:
+
+| Axis | Metric | Target |
+|---|---|---|
+| Switching speed | rise time | < 1 optical cycle |
+| Energy | eV per switch | < 1 eV (CMOS is ~1e-15 J = 6 keV per switch at scale) |
+| Stability | cycles before drift | > 1e12 |
+| Manufacturability | process nodes available | existing CMOS or transferable |
+
+**Exit criterion:** two candidates with a defensible energy-per-operation
+advantage over CMOS, published as a comparison table with sources.
+
+## Stage 3 — Physical logic element
+
+A device with two distinguishable input states, a controlled transition, a
+nonlinear response, reproducible output and memory or feedback.
+
+**Exit criterion:** a truth table measured on hardware, with error bars.
+
+## Stage 4 — Integrated prototype
+
+Optical excitation + nanostructure + electrical readout + conventional
+control electronics. Requires ultrafast laser and nanofabrication access
+(cleanroom, e-beam lithography, THz-TDS or attosecond setup).
+
+**Exit criterion:** a working device that a second lab can reproduce.
+
+## Stage 5 — Demonstrate useful computing
+
+Benchmark against CMOS and photonic alternatives on real workloads.
+
+- operations per second
+- energy per operation
+- precision (bits)
+- error rate
+- total system throughput
+
+**Exit criterion:** a workload where BCC wins on energy per operation by a
+stated factor, with the measurement protocol published.

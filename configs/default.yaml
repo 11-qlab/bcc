@@ -1,0 +1,21 @@
+# Default simulation settings for Stage 1
+photon_energy_ev: 4.135667696      # h * 1 PHz
+
+grid:
+  x_min_bohr: -30.0
+  x_max_bohr: 30.0
+  n_points: 512
+  absorb_width_bohr: 6.0
+
+drive:
+  field_V_per_m: 2.2e9
+  periods: 8.0
+  tail_periods: 2.0
+  envelope: sin_squared
+
+propagation:
+  dt_au: 0.01
+  record_every: 5
+
+basis:
+  n_levels: 12
