@@ -18,6 +18,11 @@ relative error with norm conserved to < 1e-6. *Met: 1.3e-7 and 4e-12.*
 Rabi flopping recovered: P1 = 0.986 after a pi-pulse with P2 = 9e-5, where
 the harmonic trap gave P1 = 0.27. Detuning by 120 THz drops P1 to 0.012.
 
+**Stage 1c (done):** Lindblad dephasing sweep, `scripts/stage1c_dephasing.py`.
+A 9.6 fs pi-pulse keeps P1 >= 0.5 only while T2 >= 1.65 fs, and at T2 = 1 fs
+the inversion collapses to 0.38. That is the coherence requirement Stage 2
+candidate materials must meet.
+
 ## Stage 2 — Candidate materials
 
 Screen graphene, TMDCs, topological insulators, silicon and plasmonic

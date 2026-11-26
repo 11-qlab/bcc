@@ -1,11 +1,12 @@
 PY ?= python3
 
-.PHONY: help table demo rabi test lint clean
+.PHONY: help table demo rabi dephasing test lint clean
 
 help:
 	@echo "make table  - frequency frontier table"
 	@echo "make demo   - Stage 1 driven-oscillator experiment"
 	@echo "make rabi   - Stage 1b Rabi flopping in an anharmonic trap"
+	@echo "make dephasing - Stage 1c coherence-time requirement"
 	@echo "make test   - run pytest"
 	@echo "make clean  - remove generated results"
 
@@ -23,3 +24,6 @@ clean:
 
 rabi:
 	$(PY) scripts/stage1b_rabi.py
+
+dephasing:
+	$(PY) scripts/stage1c_dephasing.py
