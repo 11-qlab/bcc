@@ -91,3 +91,24 @@ k.p fit, or run a real-time TDDFT code instead.
 - The QE inputs have never been run. They are written to the documented
   format but the lattice constants and cutoffs must be checked against the
   pseudopotential library before any output is trusted.
+
+## Running the chain
+
+`scripts/run_qe.py` drives the four steps and refuses to start if a
+pseudopotential is missing:
+
+    python3 scripts/run_qe.py si --check      # prerequisites only
+    python3 scripts/run_qe.py si              # scf, bands, bands.x, parse
+
+Each step is checked for "JOB DONE" in its output rather than trusting the
+exit code, because QE returns 0 for some input errors.
+
+The driver was tested against mock `pw.x` and `bands.x` executables that
+behave the same way from the driver's point of view: print JOB DONE, write
+a .gnu file. The parsing path is therefore exercised end to end even though
+the real codes were not run.
+
+Silicon is the right first target: 4 occupied bands, 2 atoms, and a gap of
+1.12 eV that you can check against a textbook. If silicon comes out at
+1.12 eV indirect, the whole chain is trustworthy. If it does not, the
+problem is the pseudopotential or the lattice constant, not the physics.

@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: help table demo rabi dephasing screen qe-inputs test lint clean
+.PHONY: help table demo rabi dephasing screen qe-inputs qe-check test lint clean
 
 help:
 	@echo "make table  - frequency frontier table"
@@ -9,6 +9,7 @@ help:
 	@echo "make dephasing - Stage 1c coherence-time requirement"
 	@echo "make screen - Stage 2 material screening vs CMOS"
 	@echo "make qe-inputs - write Quantum ESPRESSO inputs"
+	@echo "make qe-check  - verify pw.x and pseudopotentials"
 	@echo "make test   - run pytest"
 	@echo "make clean  - remove generated results"
 
@@ -35,3 +36,7 @@ screen:
 
 qe-inputs:
 	$(PY) scripts/qe_inputs.py
+
+qe-check:
+	$(PY) scripts/run_qe.py si --check
+	$(PY) scripts/run_qe.py mos2 --check
