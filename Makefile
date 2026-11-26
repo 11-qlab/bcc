@@ -1,12 +1,14 @@
 PY ?= python3
 
-.PHONY: help table demo rabi dephasing test lint clean
+.PHONY: help table demo rabi dephasing screen qe-inputs test lint clean
 
 help:
 	@echo "make table  - frequency frontier table"
 	@echo "make demo   - Stage 1 driven-oscillator experiment"
 	@echo "make rabi   - Stage 1b Rabi flopping in an anharmonic trap"
 	@echo "make dephasing - Stage 1c coherence-time requirement"
+	@echo "make screen - Stage 2 material screening vs CMOS"
+	@echo "make qe-inputs - write Quantum ESPRESSO inputs"
 	@echo "make test   - run pytest"
 	@echo "make clean  - remove generated results"
 
@@ -27,3 +29,9 @@ rabi:
 
 dephasing:
 	$(PY) scripts/stage1c_dephasing.py
+
+screen:
+	$(PY) scripts/stage2_screen.py
+
+qe-inputs:
+	$(PY) scripts/qe_inputs.py

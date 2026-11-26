@@ -23,7 +23,14 @@ A 9.6 fs pi-pulse keeps P1 >= 0.5 only while T2 >= 1.65 fs, and at T2 = 1 fs
 the inversion collapses to 0.38. That is the coherence requirement Stage 2
 candidate materials must meet.
 
-## Stage 2 — Candidate materials
+## Stage 2 - Candidate materials  *(screening done, DFT pending)*
+
+Two-band Kane screening of GaAs, MoS2, GaN, Si and graphene, compared
+against a 7 nm CMOS inverter (0.111 fJ). GaAs needs 0.96 GV/m for a
+one-cycle pi-pulse costing 0.23 aJ, 488x below CMOS on quantum cost and
+0.49x once a 0.1% wall-plug laser is included. Si and graphene are rejected
+on physics (indirect gap, no gap). Quantum ESPRESSO inputs and a band-file
+parser are in place; the DFT runs themselves are not yet done.
 
 Screen graphene, TMDCs, topological insulators, silicon and plasmonic
 nanostructures on four axes:
