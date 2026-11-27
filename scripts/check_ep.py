@@ -45,7 +45,7 @@ def kane_ep_from_mass(gap_ev: float, m_star: float, delta_so_ev: float = 0.0) ->
 # name, gap eV, mass m0, spin-orbit splitting eV, assumed E_p eV
 CASES = [
     ("GaAs (known E_p, the control)", 1.42, 0.067, 0.34, 28.8),
-    ("MoS2 monolayer (DFT, k-converged)", 1.794, 0.531, 0.15, 22.0),
+    ("MoS2 monolayer (DFT, k-converged)", 1.794, 0.531, 0.15, 24.25),
     ("Si (DFT, indirect - model invalid)", 0.578, 0.953, 0.044, 22.0),
 ]
 
@@ -81,6 +81,16 @@ def main() -> None:
     print(f"  E_p implied {implied:.2f} eV -> dipole {dipole_implied * 1e9:.3f} nm, "
           f"field {field_implied / 1e9:.2f} GV/m")
     print(f"  the field requirement moves by {field_implied / field_assumed:.1f}x")
+
+    print("\nKnown-good E_p from the Wannier calculation (scripts/compute_ep.py):")
+    print("  MoS2  24.25 eV   (v_cv = 1.46e6 m/s at K)")
+    print("  Si    10.19 eV   (v_cv = 9.47e5 m/s at Gamma)")
+    print("  GaAs  28.8  eV   (tabulated)")
+    print("\n  For GaAs the inversion recovers the tabulated value, so the formula")
+    print("  is right. For MoS2 it is wrong by an order of magnitude while the")
+    print("  direct calculation agrees with the 22 eV assumption. Conclusion: the")
+    print("  inversion is a III-V tool, not a general one. Use it to sanity-check")
+    print("  a tabulated E_p, never to replace a direct calculation.")
 
 
 if __name__ == "__main__":

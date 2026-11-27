@@ -25,6 +25,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from bcc import qe  # noqa: E402
@@ -34,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = {
     "si": {"prefix": "si", "lattice_angstrom": 5.43, "occupied": 4},
     "mos2": {"prefix": "mos2", "lattice_angstrom": 3.16, "occupied": 13},
+    "gan": {"prefix": "gan", "lattice_angstrom": 3.189, "occupied": 8},
 }
 
 
@@ -84,6 +87,60 @@ def run_step(
     return True
 
 
+def parse_geometry(text: str):
+    """Pull ibrav, celldm and ATOMIC_POSITIONS out of a pw.x input."""
+    def grab(pattern, default=None):
+        m = re.search(pattern, text)
+        return float(m.group(1)) if m else default
+
+    ibrav = grab(r"ibrav\s*=\s*(-?\d+)")
+    a = grab(r"celldm\(1\)\s*=\s*([\d.]+)")
+    c_over_a = grab(r"celldm\(3\)\s*=\s*([\d.]+)", 1.0)
+
+    units = None
+    positions = []
+    in_block = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("ATOMIC_POSITIONS"):
+            in_block = True
+            units = stripped.split()[-1].strip("{}").lower()
+            continue
+        if in_block:
+            if not stripped or stripped.startswith(("K_POINTS", "CELL_PARAMETERS", "&")):
+                break
+            parts = stripped.split()
+            if len(parts) >= 4:
+                positions.append([float(v) for v in parts[1:4]])
+    return int(ibrav), a, c_over_a, units, np.array(positions)
+
+
+def check_geometry(workdir: Path, prefix: str, floor_angstrom: float = 1.8):
+    """Return (ok, message). Catches a structure that would crush the cell."""
+    text = (workdir / f"{prefix}_scf.in").read_text()
+    ibrav, a, c_over_a, units, frac = parse_geometry(text)
+    if a is None or frac.size == 0:
+        return True, "geometry not parsed, skipping check"
+
+    cell = qe.cell_vectors(ibrav, a, c_over_a)
+    if units == "crystal":
+        cart = frac @ cell
+    elif units == "alat":
+        cart = frac * a
+    else:
+        return True, f"position units '{units}' not checked"
+
+    dmin, pair = qe.min_interatomic_distance(cart, cell)
+    d_ang = dmin * 0.529177
+    if d_ang < floor_angstrom:
+        return False, (
+            f"shortest interatomic distance is {d_ang:.2f} A "
+            f"(atoms {pair[0]}-{pair[1]}); anything under {floor_angstrom} A "
+            f"is a broken structure, not a material"
+        )
+    return True, f"shortest interatomic distance {d_ang:.2f} A"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("material", choices=sorted(CASES))
@@ -111,6 +168,12 @@ def main() -> int:
         print("    Get them from https://pseudopotentials.quantum-espresso.org/")
         print("    (or edit the ATOMIC_SPECIES line to match a UPF you already have)")
         return 3
+
+    geo_ok, geo_msg = check_geometry(workdir, prefix)
+    print(f"    geometry: {geo_msg}")
+    if not geo_ok:
+        print("[!] refusing to run: fix the structure first")
+        return 6
 
     print(f"[*] {args.material}: {prefix}, {occupied} occupied bands")
     if args.check:

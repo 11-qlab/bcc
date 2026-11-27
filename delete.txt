@@ -1,0 +1,20 @@
+┌──(quantum)─(root㉿kali)-[~/projects/bcc/qe/wannier]
+└─# cd ~/projects/bcc
+
+grep -A3 "Final State" qe/wannier/si.wout
+python3 scripts/compute_ep.py si --hr qe/wannier/si_hr.dat --k 0 0 0 --valence 3 --conduction 4
+ Final State
+  WF centre and spread    1  (  0.613314,  0.708511,  0.710373 )     1.49808248
+  WF centre and spread    2  (  0.673474, -0.672882, -0.672723 )     1.14394632
+  WF centre and spread    3  ( -0.708168,  0.709472, -0.613349 )     1.48637560
+Wannier functions : 8
+k point           : [0.0, 0.0, 0.0]
+band gap at k     : 3.4013 eV
+|v_cv|            : 9.4660e+05 m/s
+E_p (computed)    : 10.189 eV
+
+  with this E_p   : dipole 0.183 nm, field 9.28 GV/m
+  with E_p = 22   : dipole 0.269 nm, field 6.32 GV/m
+  the assumed value was optimistic by 0.7x
+
+written -> /root/projects/bcc/results/ep_si.json

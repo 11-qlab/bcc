@@ -22,8 +22,8 @@ MATERIALS: list[Material] = [
     Material(
         name="MoS2 monolayer",
         gap_ev=1.80,
-        ep_ev=22.0,
-        m_star=0.48,
+        ep_ev=24.25,
+        m_star=0.531,
         gap_source="direct K-point gap 1.75-1.80 eV (DFT-GGA and experiment agree); "
         "quasiparticle GW puts it at 2.5-2.8 eV",
         ep_source="ASSUMED 22 eV, the middle of the 20-29 eV range spanned by III-V "

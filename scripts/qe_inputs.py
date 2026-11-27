@@ -91,6 +91,80 @@ SI_BANDS_PP = """&BANDS
 /
 """
 
+GAN_SCF = """&CONTROL
+  calculation = 'scf'
+  prefix = 'gan'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+/
+&SYSTEM
+  ibrav = 4
+  celldm(1) = 6.0263
+  celldm(3) = 1.6259
+  nat = 4
+  ntyp = 2
+  ecutwfc = 50.0
+  ecutrho = 200.0
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.5
+/
+ATOMIC_SPECIES
+  Ga 69.723 Ga.pbe-n-kjpaw_psl.1.0.0.UPF
+  N  14.007 N.pbe-n-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Ga 0.3333 0.6667 0.0000
+  Ga 0.6667 0.3333 0.5000
+  N  0.3333 0.6667 0.3770
+  N  0.6667 0.3333 0.8770
+K_POINTS automatic
+  6 6 4 0 0 0
+"""
+
+GAN_BANDS = """&CONTROL
+  calculation = 'bands'
+  prefix = 'gan'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+/
+&SYSTEM
+  ibrav = 4
+  celldm(1) = 6.0263
+  celldm(3) = 1.6259
+  nat = 4
+  ntyp = 2
+  ecutwfc = 50.0
+  ecutrho = 200.0
+  nbnd = 16
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+/
+ATOMIC_SPECIES
+  Ga 69.723 Ga.pbe-n-kjpaw_psl.1.0.0.UPF
+  N  14.007 N.pbe-n-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Ga 0.3333 0.6667 0.0000
+  Ga 0.6667 0.3333 0.5000
+  N  0.3333 0.6667 0.3770
+  N  0.6667 0.3333 0.8770
+K_POINTS crystal_b
+4
+  0.000 0.000 0.000 30
+  0.500 0.000 0.000 20
+  0.333 0.333 0.000 30
+  0.000 0.000 0.000 1
+"""
+
+GAN_BANDS_PP = """&BANDS
+  prefix = 'gan'
+  outdir = './tmp'
+  filband = 'gan.bands.dat'
+  lsym = .false.
+/
+"""
+
 MOS2_SCF = """&CONTROL
   calculation = 'scf'
   prefix = 'mos2'
@@ -169,6 +243,9 @@ FILES = {
     "mos2_scf.in": MOS2_SCF,
     "mos2_bands.in": MOS2_BANDS,
     "mos2_bands_pp.in": MOS2_BANDS_PP,
+    "gan_scf.in": GAN_SCF,
+    "gan_bands.in": GAN_BANDS,
+    "gan_bands_pp.in": GAN_BANDS_PP,
 }
 
 README = """# Quantum ESPRESSO inputs for Stage 2
@@ -194,15 +271,26 @@ your pseudopotential's recommendations before believing any output.
 
 
 def main() -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", default=None,
+                    help="limit to these prefixes, e.g. --only gan")
+    args = ap.parse_args()
+    files = FILES
+    if args.only:
+        files = {k: v for k, v in FILES.items()
+                 if any(k.startswith(p) for p in args.only)}
+
     OUT.mkdir(exist_ok=True)
     (OUT / "pseudo").mkdir(exist_ok=True)
     (OUT / "tmp").mkdir(exist_ok=True)
-    for name, text in FILES.items():
+    for name, text in files.items():
         (OUT / name).write_text(text)
     (OUT / "README.md").write_text(README)
 
-    print(f"wrote {len(FILES)} inputs to {OUT}")
-    for name in FILES:
+    print(f"wrote {len(files)} inputs to {OUT}")
+    for name in files:
         print(f"  {name}")
 
     import shutil

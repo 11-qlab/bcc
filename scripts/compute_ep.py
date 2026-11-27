@@ -20,23 +20,42 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from bcc import bands, wannier  # noqa: E402
+from bcc import bands, qe, wannier  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# lattice constants in Angstrom, as used in the QE inputs
+BOHR_TO_M = 5.29177210903e-11
+
+# celldm values taken from the pw.x inputs, so the velocity uses the same
+# lattice the Wannier functions were built on
 LATTICE = {
-    "si": {"a": 5.43, "c": 5.43, "cubic": True},
-    "mos2": {"a": 3.16, "c": 20.0, "cubic": False},
+    "si": {"ibrav": 2, "celldm": (10.26, 1.0)},
+    "mos2": {"ibrav": 4, "celldm": (5.972, 6.33)},
+    "gan": {"ibrav": 4, "celldm": (6.0263, 1.6259)},
 }
 
 
 def cell_for(name: str) -> np.ndarray:
     spec = LATTICE[name]
-    a, c = spec["a"] * 1e-10, spec["c"] * 1e-10
-    if spec["cubic"]:                       # fcc primitive vectors
-        return np.array([[-a / 2, 0.0, a / 2], [0.0, a / 2, a / 2], [-a / 2, a / 2, 0.0]])
-    return np.array([[a, 0.0, 0.0], [-a / 2, a * np.sqrt(3) / 2, 0.0], [0.0, 0.0, c]])
+    return qe.cell_vectors(spec["ibrav"], spec["celldm"][0], spec["celldm"][1]) * BOHR_TO_M
+
+
+def resolve_hr(material: str, given: str | None) -> Path:
+    """Find the _hr.dat whether it is given relative to cwd or the project."""
+    candidates = []
+    if given:
+        candidates.append(Path(given))
+        if not Path(given).is_absolute():
+            candidates.append(ROOT / given)
+    else:
+        candidates.append(ROOT / "qe" / f"{material}_hr.dat")
+        candidates.append(ROOT / "qe" / "wannier" / f"{material}_hr.dat")
+
+    for path in candidates:
+        if path.exists():
+            return path
+    tried = "\n".join(f"    {c}" for c in candidates)
+    raise FileNotFoundError(f"no _hr.dat found. Looked in:\n{tried}")
 
 
 def main() -> int:
@@ -49,9 +68,10 @@ def main() -> int:
     ap.add_argument("--conduction", type=int, required=True, help="0-based conduction band index")
     args = ap.parse_args()
 
-    hr = Path(args.hr) if args.hr else ROOT / "qe" / f"{args.material}_hr.dat"
-    if not hr.exists():
-        print(f"[!] {hr} not found")
+    try:
+        hr = resolve_hr(args.material, args.hr)
+    except FileNotFoundError as exc:
+        print(f"[!] {exc}")
         print("    run wannier90 first - see qe/wannier/README.md")
         return 2
 

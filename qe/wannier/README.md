@@ -3,10 +3,14 @@
 Purpose: compute E_p, the interband momentum matrix element, instead of
 assuming 22 eV.
 
+    pw.x < si_nscf.in
     wannier90.x -pp si
     pw2wannier90.x < si_wannier_pp.in
     wannier90.x si
     python3 ../../scripts/compute_ep.py si --k <K> --valence <v> --conduction <c>
+
+The nscf step is not optional: pw2wannier90 needs the wavefunctions on the
+dense grid that matches mp_grid, and the SCF grid is too coarse.
 
 Prerequisites: `wannier90.x` and `pw2wannier90.x` on PATH. The first comes
 from the wannier90 package; the second is built as part of Quantum ESPRESSO
