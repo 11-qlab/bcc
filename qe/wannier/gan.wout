@@ -1,0 +1,472 @@
+
+             +---------------------------------------------------+
+             |                                                   |
+             |                   WANNIER90                       |
+             |                                                   |
+             +---------------------------------------------------+
+             |                                                   |
+             |        Welcome to the Maximally-Localized         |
+             |        Generalized Wannier Functions code         |
+             |            http://www.wannier.org                 |
+             |                                                   |
+             |                                                   |
+             |  Wannier90 Developer Group:                       |
+             |    Giovanni Pizzi    (EPFL)                       |
+             |    Valerio Vitale    (Cambridge)                  |
+             |    David Vanderbilt  (Rutgers University)         |
+             |    Nicola Marzari    (EPFL)                       |
+             |    Ivo Souza         (Universidad del Pais Vasco) |
+             |    Arash A. Mostofi  (Imperial College London)    |
+             |    Jonathan R. Yates (University of Oxford)       |
+             |                                                   |
+             |  For the full list of Wannier90 3.x authors,      |
+             |  please check the code documentation and the      |
+             |  README on the GitHub page of the code            |
+             |                                                   |
+             |                                                   |
+             |  Please cite                                      |
+             |                                                   |
+             |  [ref] "Wannier90 as a community code:            |
+             |        new features and applications",            |
+             |        G. Pizzi et al., J. Phys. Cond. Matt. 32,  |
+             |        165902 (2020).                             |
+             |        http://doi.org/10.1088/1361-648X/ab51ff    |
+             |                                                   |
+             |  in any publications arising from the use of      |
+             |  this code. For the method please cite            |
+             |                                                   |
+             |  [ref] "Maximally Localized Generalised Wannier   |
+             |         Functions for Composite Energy Bands"     |
+             |         N. Marzari and D. Vanderbilt              |
+             |         Phys. Rev. B 56 12847 (1997)              |
+             |                                                   |
+             |  [ref] "Maximally Localized Wannier Functions     |
+             |         for Entangled Energy Bands"               |
+             |         I. Souza, N. Marzari and D. Vanderbilt    |
+             |         Phys. Rev. B 65 035109 (2001)             |
+             |                                                   |
+             |                                                   |
+             | Copyright (c) 1996-2020                           |
+             |        The Wannier90 Developer Group and          |
+             |        individual contributors                    |
+             |                                                   |
+             |      Release: 3.1.0        5th March    2020      |
+             |                                                   |
+             | This program is free software; you can            |
+             | redistribute it and/or modify it under the terms  |
+             | of the GNU General Public License as published by |
+             | the Free Software Foundation; either version 2 of |
+             | the License, or (at your option) any later version|
+             |                                                   |
+             | This program is distributed in the hope that it   |
+             | will be useful, but WITHOUT ANY WARRANTY; without |
+             | even the implied warranty of MERCHANTABILITY or   |
+             | FITNESS FOR A PARTICULAR PURPOSE. See the GNU     |
+             | General Public License for more details.          |
+             |                                                   |
+             | You should have received a copy of the GNU General|
+             | Public License along with this program; if not,   |
+             | write to the Free Software Foundation, Inc.,      |
+             | 675 Mass Ave, Cambridge, MA 02139, USA.           |
+             |                                                   |
+             +---------------------------------------------------+
+             |    Execution started on 27Nov2026 at 20:01:49     |
+             +---------------------------------------------------+
+ 
+ ******************************************************************************
+ * -> Using CODATA 2006 constant values                                       *
+ *    (http://physics.nist.gov/cuu/Constants/index.html)                      *
+ * -> Using Bohr value from CODATA                                            *
+ ******************************************************************************
+ 
+
+ Running in serial (with serial executable)
+
+                                    ------
+                                    SYSTEM
+                                    ------
+
+                              Lattice Vectors (Ang)
+                    a_1     3.188981   0.000000   0.000000
+                    a_2    -1.594490   2.761738   0.000000
+                    a_3     0.000000   0.000000   5.184964
+
+                   Unit Cell Volume:      45.66465  (Ang^3)
+
+                        Reciprocal-Space Vectors (Ang^-1)
+                    b_1     1.970280   1.137542  -0.000000
+                    b_2     0.000000   2.275084   0.000000
+                    b_3     0.000000  -0.000000   1.211809
+  
+ *----------------------------------------------------------------------------*
+ |   Site       Fractional Coordinate          Cartesian Coordinate (Ang)     |
+ +----------------------------------------------------------------------------+
+ | Ga   1   0.33330   0.66670   0.00000   |   -0.00016   1.84125   0.00000    |
+ | Ga   2   0.66670   0.33330   0.50000   |    1.59465   0.92049   2.59248    |
+ | N    1   0.33330   0.66670   0.37700   |   -0.00016   1.84125   1.95473    |
+ | N    2   0.66670   0.33330   0.87700   |    1.59465   0.92049   4.54721    |
+ *----------------------------------------------------------------------------*
+                                ------------
+                                K-POINT GRID
+                                ------------
+  
+             Grid size =  6 x  6 x  4      Total points =  144
+  
+  
+ *---------------------------------- MAIN ------------------------------------*
+ |  Number of Wannier Functions               :                14             |
+ |  Number of Objective Wannier Functions     :                14             |
+ |  Number of input Bloch states              :                14             |
+ |  Output verbosity (1=low, 5=high)          :                 1             |
+ |  Timing Level (1=low, 5=high)              :                 1             |
+ |  Optimisation (0=memory, 3=speed)          :                 3             |
+ |  Length Unit                               :               Ang             |
+ |  Post-processing setup (write *.nnkp)      :                 F             |
+ |  Using Gamma-only branch of algorithms     :                 F             |
+ *----------------------------------------------------------------------------*
+ *------------------------------- WANNIERISE ---------------------------------*
+ |  Total number of iterations                :               300             |
+ |  Number of CG steps before reset           :                 5             |
+ |  Trial step length for line search         :             2.000             |
+ |  Convergence tolerence                     :         0.100E-09             |
+ |  Convergence window                        :                 3             |
+ |  Iterations between writing output         :                50             |
+ |  Iterations between backing up to disk     :               100             |
+ |  Write r^2_nm to file                      :                 F             |
+ |  Write xyz WF centres to file              :                 T             |
+ |  Write on-site energies <0n|H|0n> to file  :                 F             |
+ |  Use guiding centre to control phases      :                 F             |
+ |  Use phases for initial projections        :                 F             |
+ *----------------------------------------------------------------------------*
+ *-------------------------------- PLOTTING ----------------------------------*
+ |  Plotting Hamiltonian in WF basis          :                 T             |
+ *----------------------------------------------------------------------------*
+ Time to read parameters        0.137 (sec)
+
+ *---------------------------------- K-MESH ----------------------------------*
+ +----------------------------------------------------------------------------+
+ |                    Distance to Nearest-Neighbour Shells                    |
+ |                    ------------------------------------                    |
+ |          Shell             Distance (Ang^-1)          Multiplicity         |
+ |          -----             -----------------          ------------         |
+ |             1                   0.302952                      2            |
+ |             2                   0.379181                      6            |
+ |             3                   0.485343                     12            |
+ |             4                   0.605904                      2            |
+ |             5                   0.656760                      6            |
+ |             6                   0.714771                     12            |
+ |             7                   0.723266                     12            |
+ |             8                   0.758361                      6            |
+ |             9                   0.816634                     12            |
+ |            10                   0.893562                     12            |
+ |            11                   0.908857                      2            |
+ |            12                   0.970686                     12            |
+ |            13                   0.984783                     12            |
+ |            14                   1.003218                     12            |
+ |            15                   1.047963                     24            |
+ |            16                   1.121318                     12            |
+ |            17                   1.137542                      6            |
+ |            18                   1.171992                     24            |
+ |            19                   1.177192                     12            |
+ |            20                   1.183694                     12            |
+ |            21                   1.211809                      2            |
+ |            22                   1.269747                     12            |
+ |            23                   1.288845                     12            |
+ |            24                   1.313520                      6            |
+ |            25                   1.348004                     12            |
+ |            26                   1.353686                     24            |
+ |            27                   1.367155                     12            |
+ |            28                   1.378338                     12            |
+ |            29                   1.400319                     24            |
+ |            30                   1.429543                     12            |
+ |            31                   1.446532                     12            |
+ |            32                   1.456030                     12            |
+ |            33                   1.495404                     24            |
+ |            34                   1.514761                      2            |
+ |            35                   1.516723                      6            |
+ |            36                   1.546683                     12            |
+ +----------------------------------------------------------------------------+
+ | The b-vectors are chosen automatically                                     |
+ | The following shells are used:   1,  2                                     |
+ +----------------------------------------------------------------------------+
+ |                        Shell   # Nearest-Neighbours                        |
+ |                        -----   --------------------                        |
+ |                          1               2                                 |
+ |                          2               6                                 |
+ +----------------------------------------------------------------------------+
+ | Completeness relation is fully satisfied [Eq. (B1), PRB 56, 12847 (1997)]  |
+ +----------------------------------------------------------------------------+
+ |                  b_k Vectors (Ang^-1) and Weights (Ang^2)                  |
+ |                  ----------------------------------------                  |
+ |            No.         b_k(x)      b_k(y)      b_k(z)        w_b           |
+ |            ---        --------------------------------     --------        |
+ |             1         0.000000    0.000000    0.302952     5.447807        |
+ |             2         0.000000    0.000000   -0.302952     5.447807        |
+ |             3         0.000000    0.379181    0.000000     2.318390        |
+ |             4         0.328380    0.189590    0.000000     2.318390        |
+ |             5        -0.328380   -0.189590    0.000000     2.318390        |
+ |             6        -0.328380    0.189590    0.000000     2.318390        |
+ |             7         0.000000   -0.379181    0.000000     2.318390        |
+ |             8         0.328380   -0.189590    0.000000     2.318390        |
+ +----------------------------------------------------------------------------+
+ |                           b_k Directions (Ang^-1)                          |
+ |                           -----------------------                          |
+ |            No.           x           y           z                         |
+ |            ---        --------------------------------                     |
+ |             1         0.000000    0.000000    0.302952                     |
+ |             2         0.000000    0.379181    0.000000                     |
+ |             3         0.328380    0.189590    0.000000                     |
+ |             4        -0.328380    0.189590    0.000000                     |
+ +----------------------------------------------------------------------------+
+  
+ Time to get kmesh              0.446 (sec)
+ *============================================================================*
+ |                              MEMORY ESTIMATE                               |
+ |         Maximum RAM allocated during each phase of the calculation         |
+ *============================================================================*
+ |                            Wannierise:            9.32 Mb                  |
+ |                          plot_wannier:            9.32 Mb                  |
+ *----------------------------------------------------------------------------*
+  
+ Starting a new Wannier90 calculation ...
+
+
+ Reading overlaps from gan.mmn    :  Created on 27Nov2026 at 20: 1:33
+
+ Reading projections from gan.amn :  Created on 27Nov2026 at 19:59: 8
+
+ Time to read overlaps          0.776 (sec)
+
+ Writing checkpoint file gan.chk... done
+
+
+ *------------------------------- WANNIERISE ---------------------------------*
+ +--------------------------------------------------------------------+<-- CONV
+ | Iter  Delta Spread     RMS Gradient      Spread (Ang^2)      Time  |<-- CONV
+ +--------------------------------------------------------------------+<-- CONV
+
+ ------------------------------------------------------------------------------
+ Initial State
+  WF centre and spread    1  (  0.414254,  2.198659, -0.002647 )     8.43177725
+  WF centre and spread    2  ( -0.104794,  1.839986, -0.489800 )     7.84001730
+  WF centre and spread    3  ( -0.400844,  2.133105, -0.529798 )     8.28928051
+  WF centre and spread    4  ( -0.211801,  1.587607,  0.027718 )     8.63522937
+  WF centre and spread    5  (  1.827489,  1.226985,  2.636661 )     8.35865836
+  WF centre and spread    6  (  1.989525,  0.686040,  2.068969 )     8.30437815
+  WF centre and spread    7  (  1.677201,  0.972448,  2.120157 )     7.91662308
+  WF centre and spread    8  (  1.209507,  0.629501,  2.652153 )     8.53596516
+  WF centre and spread    9  ( -0.000118,  1.841312,  1.834145 )     2.45495046
+  WF centre and spread   10  (  0.052276,  1.804421,  1.959591 )     3.33465357
+  WF centre and spread   11  (  0.008863,  1.851184,  1.967142 )     3.47595851
+  WF centre and spread   12  (  1.594609,  0.920428,  4.426626 )     2.45497444
+  WF centre and spread   13  (  1.545673,  0.965804,  4.549236 )     3.34245076
+  WF centre and spread   14  (  1.590068,  0.930858,  4.541723 )     3.40051130
+  Sum of centres and spreads ( 11.191907, 19.588339, 27.761875 )    84.77542823
+
+      0     0.848E+02     0.0000000000       84.7754249577       0.00  <-- CONV
+        O_D=      4.5598735 O_OD=     49.9587538 O_TOT=     84.7754250 <-- SPRD
+ ------------------------------------------------------------------------------
+ Cycle:      1
+  WF centre and spread    1  (  0.406885,  2.199111,  0.035292 )     8.03502399
+  WF centre and spread    2  ( -0.149054,  1.897084, -0.493212 )     7.34721898
+  WF centre and spread    3  ( -0.389328,  2.143510, -0.540810 )     7.65703522
+  WF centre and spread    4  ( -0.228646,  1.603128,  0.064426 )     8.12289306
+  WF centre and spread    5  (  1.859320,  1.251926,  2.635008 )     8.58427363
+  WF centre and spread    6  (  1.973405,  0.717501,  2.076987 )     7.67506483
+  WF centre and spread    7  (  1.713679,  0.941103,  2.132925 )     7.49896429
+  WF centre and spread    8  (  1.243820,  0.659551,  2.653087 )     8.44058177
+  WF centre and spread    9  (  0.001718,  1.840540,  1.855009 )     2.06123164
+  WF centre and spread   10  (  0.057437,  1.811303,  1.970497 )     2.76391046
+  WF centre and spread   11  (  0.008959,  1.843050,  1.976272 )     2.97811628
+  WF centre and spread   12  (  1.593186,  0.921864,  4.447356 )     2.05774374
+  WF centre and spread   13  (  1.539899,  0.959540,  4.563667 )     2.78632120
+  WF centre and spread   14  (  1.590920,  0.948032,  4.554605 )     2.97217464
+  Sum of centres and spreads ( 11.222200, 19.737243, 27.931109 )    78.98055373
+
+      1    -0.579E+01     2.3725054006       78.9805504266       0.09  <-- CONV
+        O_D=      5.4743128 O_OD=     43.2494399 O_TOT=     78.9805504 <-- SPRD
+ Delta: O_D=  0.9144393E+00 O_OD= -0.6709314E+01 O_TOT= -0.5794875E+01 <-- DLTA
+ ------------------------------------------------------------------------------
+ Cycle:     50
+  WF centre and spread    1  (  0.412088,  2.407095,  0.106265 )     5.77578748
+  WF centre and spread    2  ( -0.101053,  2.121767, -0.785616 )     3.81281830
+  WF centre and spread    3  ( -0.627548,  2.761456, -0.439683 )     6.55916511
+  WF centre and spread    4  ( -0.533842,  2.225634,  0.031360 )     6.07324412
+  WF centre and spread    5  (  1.854137,  0.567010,  2.591952 )     6.30003116
+  WF centre and spread    6  (  2.379691,  0.500571,  2.215730 )     6.23327575
+  WF centre and spread    7  (  1.802863,  0.758113,  2.006164 )     4.60216324
+  WF centre and spread    8  (  1.362047,  0.341428,  2.541688 )     6.08460462
+  WF centre and spread    9  (  0.002099,  1.841713,  1.842783 )     1.38689789
+  WF centre and spread   10  (  0.083921,  1.809426,  1.992795 )     1.41036684
+  WF centre and spread   11  (  0.000521,  1.783383,  1.989429 )     1.51908957
+  WF centre and spread   12  (  1.592535,  0.921502,  4.452592 )     1.36995636
+  WF centre and spread   13  (  1.516747,  0.952614,  4.578804 )     1.37830766
+  WF centre and spread   14  (  1.593499,  1.042743,  4.586453 )     1.51372024
+  Sum of centres and spreads ( 11.337705, 20.034455, 27.710714 )    54.01942833
+
+     50    -0.147E+00     0.7508831940       54.0194264553       5.94  <-- CONV
+        O_D=      1.7263233 O_OD=     22.0363055 O_TOT=     54.0194265 <-- SPRD
+ Delta: O_D=  0.6722143E-01 O_OD= -0.2141822E+00 O_TOT= -0.1469608E+00 <-- DLTA
+ ------------------------------------------------------------------------------
+ Cycle:    100
+  WF centre and spread    1  (  0.264233,  1.939179,  0.221474 )     5.66960677
+  WF centre and spread    2  (  0.000941,  1.835454, -1.106656 )     3.80229796
+  WF centre and spread    3  ( -0.111958,  3.416426, -0.437862 )     4.23138434
+  WF centre and spread    4  ( -1.390520,  2.766582,  0.384428 )     3.96726389
+  WF centre and spread    5  (  1.379941,  1.085085,  2.817669 )     4.92963214
+  WF centre and spread    6  (  2.980005,  0.125801,  2.976574 )     4.01679895
+  WF centre and spread    7  (  1.585425,  0.922720,  1.492528 )     3.79094747
+  WF centre and spread    8  (  1.535576, -0.617254,  2.160292 )     4.98862308
+  WF centre and spread    9  ( -0.005812,  1.842789,  1.772907 )     1.45982465
+  WF centre and spread   10  (  0.067535,  1.810374,  1.993048 )     1.27966408
+  WF centre and spread   11  ( -0.015461,  1.643497,  2.006177 )     1.49991082
+  WF centre and spread   12  (  1.596533,  0.914386,  4.351133 )     1.49461251
+  WF centre and spread   13  (  1.661368,  0.946351,  4.587691 )     1.26079382
+  WF centre and spread   14  (  1.608995,  1.116974,  4.600824 )     1.51213866
+  Sum of centres and spreads ( 11.156801, 19.748364, 27.820228 )    43.90349915
+
+    100    -0.281E-01     0.6160037305       43.9034983398      12.24  <-- CONV
+        O_D=      0.9198177 O_OD=     12.7268829 O_TOT=     43.9034983 <-- SPRD
+ Delta: O_D= -0.2645274E-01 O_OD= -0.1656496E-02 O_TOT= -0.2810924E-01 <-- DLTA
+ ------------------------------------------------------------------------------
+
+ Writing checkpoint file gan.chk... done
+
+ Cycle:    150
+  WF centre and spread    1  (  0.265254,  1.915025,  0.228527 )     5.31826896
+  WF centre and spread    2  (  0.000491,  1.829873, -1.110241 )     3.88281653
+  WF centre and spread    3  ( -0.105151,  3.409423, -0.434883 )     4.01080982
+  WF centre and spread    4  ( -1.394171,  2.768734,  0.388229 )     4.04660117
+  WF centre and spread    5  (  1.382259,  1.097429,  2.820762 )     4.87317667
+  WF centre and spread    6  (  2.971992,  0.124892,  2.974587 )     4.04485373
+  WF centre and spread    7  (  1.585240,  0.917052,  1.488251 )     3.90680042
+  WF centre and spread    8  (  1.546911, -0.626841,  2.156420 )     5.32342756
+  WF centre and spread    9  ( -0.005269,  1.843115,  1.778002 )     1.46518252
+  WF centre and spread   10  (  0.062368,  1.810218,  1.993170 )     1.27525674
+  WF centre and spread   11  ( -0.015407,  1.664364,  2.006039 )     1.45820772
+  WF centre and spread   12  (  1.597816,  0.914656,  4.337259 )     1.52548366
+  WF centre and spread   13  (  1.664595,  0.946132,  4.587725 )     1.26987671
+  WF centre and spread   14  (  1.608573,  1.119871,  4.602779 )     1.51975894
+  Sum of centres and spreads ( 11.165501, 19.733942, 27.816628 )    43.92052116
+
+    150     0.337E-01     0.2245729629       43.9205203418      17.92  <-- CONV
+        O_D=      1.0315317 O_OD=     12.6321910 O_TOT=     43.9205203 <-- SPRD
+ Delta: O_D=  0.8098545E-03 O_OD=  0.3287074E-01 O_TOT=  0.3368060E-01 <-- DLTA
+ ------------------------------------------------------------------------------
+ Cycle:    200
+  WF centre and spread    1  (  0.265585,  1.911048,  0.228513 )     5.23672586
+  WF centre and spread    2  (  0.000201,  1.829098, -1.110770 )     3.89089950
+  WF centre and spread    3  ( -0.104429,  3.410255, -0.433435 )     3.94983355
+  WF centre and spread    4  ( -1.392999,  2.766772,  0.387913 )     4.05827608
+  WF centre and spread    5  (  1.383612,  1.099477,  2.820932 )     4.86245434
+  WF centre and spread    6  (  2.971332,  0.124819,  2.974384 )     4.04576062
+  WF centre and spread    7  (  1.585353,  0.915872,  1.487769 )     3.91422131
+  WF centre and spread    8  (  1.552640, -0.628642,  2.158845 )     5.30474618
+  WF centre and spread    9  ( -0.005156,  1.843131,  1.778930 )     1.46176322
+  WF centre and spread   10  (  0.060715,  1.810234,  1.992977 )     1.27296077
+  WF centre and spread   11  ( -0.015210,  1.669253,  2.005822 )     1.44288671
+  WF centre and spread   12  (  1.598190,  0.914775,  4.334177 )     1.52500930
+  WF centre and spread   13  (  1.665191,  0.946042,  4.587731 )     1.27004609
+  WF centre and spread   14  (  1.608204,  1.121057,  4.603420 )     1.51924639
+  Sum of centres and spreads ( 11.173229, 19.733192, 27.817207 )    43.75482992
+
+    200    -0.260E-03     0.4923979662       43.7548291020      23.49  <-- CONV
+        O_D=      0.9658258 O_OD=     12.5322056 O_TOT=     43.7548291 <-- SPRD
+ Delta: O_D= -0.2194925E-03 O_OD= -0.4050820E-04 O_TOT= -0.2600007E-03 <-- DLTA
+ ------------------------------------------------------------------------------
+
+ Writing checkpoint file gan.chk... done
+
+ Cycle:    250
+  WF centre and spread    1  (  0.265335,  1.909198,  0.228851 )     5.20361502
+  WF centre and spread    2  (  0.000065,  1.828570, -1.111002 )     3.89823994
+  WF centre and spread    3  ( -0.104057,  3.409277, -0.432706 )     3.94442325
+  WF centre and spread    4  ( -1.392212,  2.765535,  0.387859 )     4.06782718
+  WF centre and spread    5  (  1.384185,  1.100530,  2.820968 )     4.85965350
+  WF centre and spread    6  (  2.970985,  0.124834,  2.974304 )     4.04892866
+  WF centre and spread    7  (  1.585160,  0.915364,  1.487509 )     3.92030138
+  WF centre and spread    8  (  1.551673, -0.628328,  2.157827 )     5.32460152
+  WF centre and spread    9  ( -0.005105,  1.843171,  1.779387 )     1.46204738
+  WF centre and spread   10  (  0.059845,  1.810204,  1.992925 )     1.27284292
+  WF centre and spread   11  ( -0.015178,  1.671795,  2.005731 )     1.43946502
+  WF centre and spread   12  (  1.598310,  0.914827,  4.332554 )     1.52907964
+  WF centre and spread   13  (  1.665502,  0.945976,  4.587745 )     1.27077227
+  WF centre and spread   14  (  1.608051,  1.121680,  4.603773 )     1.52063087
+  Sum of centres and spreads ( 11.172559, 19.732634, 27.815726 )    43.76242854
+
+    250    -0.194E-02     0.2286137863       43.7624277207      29.38  <-- CONV
+        O_D=      0.9741545 O_OD=     12.5314755 O_TOT=     43.7624277 <-- SPRD
+ Delta: O_D= -0.1475708E-02 O_OD= -0.4678442E-03 O_TOT= -0.1943552E-02 <-- DLTA
+ ------------------------------------------------------------------------------
+ Cycle:    300
+  WF centre and spread    1  (  0.264961,  1.901015,  0.230350 )     5.06627369
+  WF centre and spread    2  ( -0.000656,  1.826546, -1.111835 )     3.92846903
+  WF centre and spread    3  ( -0.104542,  3.404616, -0.426776 )     3.93502878
+  WF centre and spread    4  ( -1.387295,  2.758512,  0.387373 )     4.11134736
+  WF centre and spread    5  (  1.387635,  1.105740,  2.820968 )     4.84520434
+  WF centre and spread    6  (  2.970304,  0.125635,  2.974126 )     4.06437095
+  WF centre and spread    7  (  1.584752,  0.913567,  1.486573 )     3.94022471
+  WF centre and spread    8  (  1.554606, -0.634724,  2.156253 )     5.43081003
+  WF centre and spread    9  ( -0.004858,  1.843435,  1.781495 )     1.46256913
+  WF centre and spread   10  (  0.056219,  1.810090,  1.992784 )     1.27103240
+  WF centre and spread   11  ( -0.015141,  1.683753,  2.005209 )     1.41968087
+  WF centre and spread   12  (  1.598910,  0.914987,  4.324781 )     1.54889383
+  WF centre and spread   13  (  1.667037,  0.945632,  4.587793 )     1.27390048
+  WF centre and spread   14  (  1.607271,  1.124842,  4.605589 )     1.52995401
+  Sum of centres and spreads ( 11.179201, 19.723646, 27.814682 )    43.82775959
+
+    300    -0.581E-01     0.6648413898       43.8277587570      35.64  <-- CONV
+        O_D=      1.0559910 O_OD=     12.5149700 O_TOT=     43.8277588 <-- SPRD
+ Delta: O_D= -0.7031944E-01 O_OD=  0.1222297E-01 O_TOT= -0.5809647E-01 <-- DLTA
+ ------------------------------------------------------------------------------
+
+ Writing checkpoint file gan.chk... done
+
+ Final State
+  WF centre and spread    1  (  0.264961,  1.901015,  0.230350 )     5.06627369
+  WF centre and spread    2  ( -0.000656,  1.826546, -1.111835 )     3.92846903
+  WF centre and spread    3  ( -0.104542,  3.404616, -0.426776 )     3.93502878
+  WF centre and spread    4  ( -1.387295,  2.758512,  0.387373 )     4.11134736
+  WF centre and spread    5  (  1.387635,  1.105740,  2.820968 )     4.84520434
+  WF centre and spread    6  (  2.970304,  0.125635,  2.974126 )     4.06437095
+  WF centre and spread    7  (  1.584752,  0.913567,  1.486573 )     3.94022471
+  WF centre and spread    8  (  1.554606, -0.634724,  2.156253 )     5.43081003
+  WF centre and spread    9  ( -0.004858,  1.843435,  1.781495 )     1.46256913
+  WF centre and spread   10  (  0.056219,  1.810090,  1.992784 )     1.27103240
+  WF centre and spread   11  ( -0.015141,  1.683753,  2.005209 )     1.41968087
+  WF centre and spread   12  (  1.598910,  0.914987,  4.324781 )     1.54889383
+  WF centre and spread   13  (  1.667037,  0.945632,  4.587793 )     1.27390048
+  WF centre and spread   14  (  1.607271,  1.124842,  4.605589 )     1.52995401
+  Sum of centres and spreads ( 11.179201, 19.723646, 27.814682 )    43.82775959
+
+         Spreads (Ang^2)       Omega I      =    30.256797700
+        ================       Omega D      =     1.055991035
+                               Omega OD     =    12.514970023
+    Final Spread (Ang^2)       Omega Total  =    43.827758757
+ ------------------------------------------------------------------------------
+
+ Wannier centres written to file gan_centres.xyz
+ Time for wannierise          170.834 (sec)
+
+ Writing checkpoint file gan.chk... done
+
+ *---------------------------------------------------------------------------*
+ |                               PLOTTING                                    |
+ *---------------------------------------------------------------------------*
+
+ Time for plotting              0.835 (sec)
+ Total Execution Time         173.092 (sec)
+
+ *===========================================================================*
+ |                             TIMING INFORMATION                            |
+ *===========================================================================*
+ |    Tag                                                Ncalls      Time (s)|
+ |---------------------------------------------------------------------------|
+ |kmesh: get                                        :         1         0.446|
+ |overlap: allocate                                 :         1         0.004|
+ |overlap: read                                     :         1         0.772|
+ |wann: main                                        :         1       170.834|
+ |plot: main                                        :         1         0.834|
+ *---------------------------------------------------------------------------*
+
+ All done: wannier90 exiting

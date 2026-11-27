@@ -59,12 +59,33 @@ def required_pseudos(workdir: Path, prefix: str) -> list[str]:
     return names
 
 
+ELECTRONS_LINE = re.compile(r"number of electrons\s*=\s*([-\d.]+)")
+
+
+def occupied_from_output(path: Path) -> int | None:
+    """Half the electron count, read from a pw.x output."""
+    if not path.exists():
+        return None
+    matches = ELECTRONS_LINE.findall(path.read_text(errors="replace"))
+    if not matches:
+        return None
+    return int(round(float(matches[-1]) / 2.0))
+
+
 def diagnose(text: str) -> list[str]:
     """Pull the lines that actually explain a failure, not just the tail."""
     hits = []
-    for line in text.splitlines():
-        stripped = line.strip()
-        if "Error in routine" in stripped or stripped.startswith("%%%%"):
+    lines = [l.strip() for l in text.splitlines()]
+    for i, stripped in enumerate(lines):
+        if "Error in routine" in stripped:
+            hits.append(stripped)
+            # the reason is on the following line; skip MPI shutdown noise
+            noise = ("MPI_ABORT", "MPI processes", "NOTE:", "-----", "%%%")
+            for follow in lines[i + 1:i + 4]:
+                if follow and not follow.startswith(noise):
+                    hits.append(follow)
+            break
+        if stripped.startswith("%%%%"):
             hits.append(stripped)
     if hits:
         return hits[:8]
@@ -189,6 +210,13 @@ def main() -> int:
     for cmd, inp, outp, label in steps:
         if not run_step(cmd, workdir / inp, workdir / outp, label, workdir):
             return 4
+
+    # the SCF knows how many electrons there are; believe it over the table
+    derived = occupied_from_output(workdir / f"{prefix}_scf.out")
+    if derived and derived != occupied:
+        print(f"    occupied bands: {occupied} from the table, {derived} from the SCF "
+              f"- using {derived}")
+        occupied = derived
 
     gnu = workdir / f"{prefix}.bands.dat.gnu"
     if not gnu.exists():

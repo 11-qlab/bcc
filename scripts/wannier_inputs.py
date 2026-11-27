@@ -111,17 +111,19 @@ NSCF_GAN = """&CONTROL
   celldm(3) = 1.6259
   nat = 4
   ntyp = 2
-  ecutwfc = 50.0
-  ecutrho = 200.0
+  ecutwfc = 60.0
+  ecutrho = 480.0
   nbnd = 24
   nosym = .true.
   noinv = .true.
 /
 &ELECTRONS
   conv_thr = 1.0d-10
+  electron_maxstep = 200
+  diago_david_ndim = 4
 /
 ATOMIC_SPECIES
-  Ga 69.723 Ga.pbe-n-kjpaw_psl.1.0.0.UPF
+  Ga 69.723 Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
   N  14.007 N.pbe-n-kjpaw_psl.1.0.0.UPF
 ATOMIC_POSITIONS crystal
   Ga 0.3333 0.6667 0.0000
@@ -218,12 +220,15 @@ def win_file(prefix: str, num_wann: int, grid: tuple[int, int, int],
              projections: list[str], frozen_max: float | None = None,
              cell_ang: list[list[float]] | None = None,
              atoms: list[tuple[str, list[float]]] | None = None,
-             num_bands: int | None = None) -> str:
+             num_bands: int | None = None,
+             exclude_bands: str | None = None) -> str:
     n1, n2, n3 = grid
     num_bands = num_bands if num_bands is not None else num_wann
-    text = [
-        f"num_wann = {num_wann}",
-        # must equal nbnd in the nscf input, or param_read fails on .eig
+    text = [f"num_wann = {num_wann}"]
+    if exclude_bands:
+        text.append(f"exclude_bands = {exclude_bands}")
+    text += [
+        # counts only the bands that survive exclude_bands
         f"num_bands = {num_bands}",
         "num_iter = 300",
         "num_print_cycles = 50",
@@ -266,10 +271,13 @@ CASES = {
     },
     "gan": {
         "nscf": NSCF_GAN,
-        "num_wann": 12,
-        "num_bands": 24,
+        "num_wann": 14,
+        "num_bands": 14,
+        # Ga 3d sits in the valence with every pslibrary Ga potential; the ten
+        # deep, flat d bands are excluded rather than wannierised
+        "exclude_bands": "1-10",
         "grid": (6, 6, 4),
-        "projections": ["Ga: sp3", "N: sp3"],
+        "projections": ["Ga: sp3", "N: p"],
         "frozen_max": 0.0,
         "ibrav": 4,
         "celldm": (6.0263, 1.6259),
@@ -355,7 +363,8 @@ def main() -> None:
         (OUT / f"{prefix}.win").write_text(
             win_file(prefix, case["num_wann"], case["grid"],
                      case["projections"], case["frozen_max"],
-                     cell_ang, case["atoms_frac"], case["num_bands"])
+                     cell_ang, case["atoms_frac"], case["num_bands"],
+                     case.get("exclude_bands"))
         )
         (OUT / f"{prefix}_wannier_pp.in").write_text(PP_TEMPLATE.format(prefix=prefix))
     (OUT / "README.md").write_text(README.format(p="si"))

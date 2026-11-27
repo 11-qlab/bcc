@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rewrite a .win k-point list to exactly match the k-points QE used.
 
-    python3 scripts/sync_kpoints.py si
+    python3 scripts/sync_kpoints.py si            # reads si_nscf.out
 
 pw2wannier90 compares its own k-points with the ones in the .nnkp and
 refuses anything that differs, even by a reciprocal lattice vector. The two
@@ -9,13 +9,9 @@ codes can write the same point as (0.5,-0.5,0.5) or (-0.5,0.5,-0.5) and
 neither is wrong, so rather than guess the branch, read what QE actually
 used and copy it.
 
-Preferred source is qe/tmp/<prefix>.save/data-file-schema.xml, which exists
-whether or not the pw.x output was redirected to a file. Falls back to
-<material>_nscf.out.
-
-QE stores k in cartesian coordinates in units of 2*pi/alat; wannier90 wants
-crystal coordinates. The conversion needs the reciprocal lattice, built here
-from the same celldm as the pw.x input.
+QE prints k in cartesian coordinates in units of 2*pi/alat; wannier90 wants
+crystal coordinates. The conversion needs the reciprocal lattice, which is
+built here from the same celldm as the pw.x input.
 """
 
 from __future__ import annotations
@@ -34,10 +30,8 @@ from bcc import qe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
-LATTICE = {
-    "si": {"ibrav": 2, "celldm": (10.26, 1.0)},
-    "mos2": {"ibrav": 4, "celldm": (5.972, 6.33)},
-}
+# one definition of the lattice, shared with compute_ep so they cannot drift
+from compute_ep import LATTICE  # noqa: E402
 
 K_LINE = re.compile(
     r"k\(\s*\d+\)\s*=\s*\(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\)"
@@ -71,12 +65,17 @@ def kpoints_from_xml(path: Path) -> np.ndarray:
     """
     root = ET.parse(path).getroot()
     points = []
-    for kp in root.iter("k_point"):
-        values = (kp.text or "").split()
+    # only the k-points inside <ks_energies>: the XML also lists a
+    # monkhorst_pack and starting k-points, which would inflate the count
+    for ks in root.iter("ks_energies"):
+        kp = ks.find("k_point")
+        if kp is None or not (kp.text or "").strip():
+            continue
+        values = kp.text.split()
         if len(values) >= 3:
             points.append([float(v) for v in values[:3]])
     if not points:
-        raise ValueError(f"no k_point entries in {path}")
+        raise ValueError(f"no <ks_energies>/<k_point> entries in {path}")
     return np.array(points)
 
 
@@ -103,6 +102,18 @@ def rewrite_win(text: str, crystal: np.ndarray) -> str:
     if not done:
         raise ValueError("no 'begin kpoints' block in the .win file")
     return "\n".join(out) + "\n"
+
+
+def mp_grid_size(win_text: str) -> int | None:
+    """Product of the .win's mp_grid, or None if it has no such line."""
+    for line in win_text.splitlines():
+        if line.split("=")[0].strip() == "mp_grid":
+            values = line.split("=", 1)[1].split()
+            product = 1
+            for v in values:
+                product *= int(v)
+            return product
+    return None
 
 
 def main() -> int:
@@ -145,9 +156,17 @@ def main() -> int:
         print(f"      {out_path}")
         print("    run the nscf first, or pass --save-dir")
         return 2
+    win_text = win_path.read_text()
+    expected = mp_grid_size(win_text)
+    if expected is not None and expected != len(cart):
+        print(f"[!] the .win declares mp_grid of {expected} points but the save "
+              f"directory holds {len(cart)}")
+        print("    That usually means the nscf did not finish: check "
+              f"{args.material}_nscf.out for 'JOB DONE'")
+        return 4
 
     crystal = to_crystal(cart, cell)
-    win_path.write_text(rewrite_win(win_path.read_text(), crystal))
+    win_path.write_text(rewrite_win(win_text, crystal))
 
     print(f"read {len(cart)} k-points from {source}")
     print(f"rewrote the kpoints block in {win_path.name}")

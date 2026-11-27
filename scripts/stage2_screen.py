@@ -55,6 +55,12 @@ def main() -> None:
             f"{r['vs_cmos']:>7.0f}x{r['vs_cmos_wallplug']:>9.2f}x{r['t2_required_fs']:>8.2f}"
         )
 
+    print(f"\n{'material':<16}{'verdict':<12}manufacturability")
+    print("-" * 62)
+    for r, m in zip(rows, MATERIALS):
+        verdict = "candidate" if r["verdict"] == "candidate" else "rejected"
+        print(f"{r['name']:<16}{verdict:<12}{m.manufacturability}")
+
     print(f"\nreference: 7 nm CMOS inverter = {bands.CMOS_7NM_INVERTER_J * 1e15:.3f} fJ per transition")
     print(f"           Landauer at 300 K  = {bands.LANDAUER_300K_J * 1e21:.2f} zJ")
     print(f"           laser wall-plug    = {bands.LASER_WALL_PLUG_EFFICIENCY:.1%} (assumed)")

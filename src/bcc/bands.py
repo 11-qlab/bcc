@@ -58,6 +58,7 @@ class Material:
     ep_source: str
     kind: str = "direct"
     note: str = ""
+    manufacturability: str = "unassessed"
 
 
 def interband_dipole_m(gap_ev: float, ep_ev: float) -> float:

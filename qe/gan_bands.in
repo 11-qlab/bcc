@@ -10,15 +10,17 @@
   celldm(3) = 1.6259
   nat = 4
   ntyp = 2
-  ecutwfc = 50.0
-  ecutrho = 200.0
-  nbnd = 16
+  ecutwfc = 60.0
+  ecutrho = 480.0
+  nbnd = 24
 /
 &ELECTRONS
   conv_thr = 1.0d-8
+  electron_maxstep = 200
+  diago_david_ndim = 4
 /
 ATOMIC_SPECIES
-  Ga 69.723 Ga.pbe-n-kjpaw_psl.1.0.0.UPF
+  Ga 69.723 Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
   N  14.007 N.pbe-n-kjpaw_psl.1.0.0.UPF
 ATOMIC_POSITIONS crystal
   Ga 0.3333 0.6667 0.0000

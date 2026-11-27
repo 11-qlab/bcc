@@ -23,7 +23,7 @@ A 9.6 fs pi-pulse keeps P1 >= 0.5 only while T2 >= 1.65 fs, and at T2 = 1 fs
 the inversion collapses to 0.38. That is the coherence requirement Stage 2
 candidate materials must meet.
 
-## Stage 2 - Candidate materials  *(screening done, DFT pending)*
+## Stage 2 — Candidate materials  *(screening done, DFT pending)*
 
 Two-band Kane screening of GaAs, MoS2, GaN, Si and graphene, compared
 against a 7 nm CMOS inverter (0.111 fJ). GaAs needs 0.96 GV/m for a
@@ -45,20 +45,31 @@ nanostructures on four axes:
 **Exit criterion:** two candidates with a defensible energy-per-operation
 advantage over CMOS, published as a comparison table with sources.
 
-## Stage 3 — Physical logic element
+## Stage 3 — Physical logic element  *(simulated)*
 
 A device with two distinguishable input states, a controlled transition, a
 nonlinear response, reproducible output and memory or feedback.
 
-**Exit criterion:** a truth table measured on hardware, with error bars.
+**Done in simulation** (`scripts/stage3_logic.py`): a conditional
+controlled-NOT. The control's presence shifts the target's transition by
+chi, so a fixed drive at w_B - chi flips it only when the control is set.
+Truth table over all four inputs, worst-case fidelity 0.9998, on/off
+contrast 0.9998, population conserved to 1e-17.
 
-## Stage 4 — Integrated prototype
+**Not done:** a truth table measured on hardware.
+
+## Stage 4 — Integrated prototype  *(specified, not built)*
 
 Optical excitation + nanostructure + electrical readout + conventional
 control electronics. Requires ultrafast laser and nanofabrication access
 (cleanroom, e-beam lithography, THz-TDS or attosecond setup).
 
-**Exit criterion:** a working device that a second lab can reproduce.
+**Done:** a design specification, `docs/stage4-design.md`, with laser
+requirements computed from the screening model (689 nm, 1.69 GV/m,
+0.17 nJ at a 5 um spot), sample stack, measurement protocol, and four
+falsifiable success criteria.
+
+**Not done:** the device. This stage cannot be completed without a lab.
 
 ## Stage 5 — Demonstrate useful computing
 
@@ -70,5 +81,9 @@ Benchmark against CMOS and photonic alternatives on real workloads.
 - error rate
 - total system throughput
 
-**Exit criterion:** a workload where BCC wins on energy per operation by a
-stated factor, with the measurement protocol published.
+**Done in model** (`scripts/stage5_benchmark.py`): a 4-bit ripple-carry
+adder, 36 NAND gates, critical path 9. MoS2 costs 10.4 aJ and 20.7 fs
+against 4.00 fJ and 22.2 ps for 7 nm CMOS — 385x cheaper in quantum energy
+and 1075x faster, but 0.38x once the 0.1% laser wall-plug is included.
+
+**Not done:** a measurement. The energy conclusion is modelled, not observed.

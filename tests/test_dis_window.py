@@ -66,3 +66,22 @@ def test_counts_are_rewritten():
     out = set_dis_window.rewrite_counts(win, 12, 24)
     assert "num_wann = 12" in out and "num_bands = 24" in out
     assert "num_iter = 300" in out
+
+
+def test_excluded_count_parses_ranges_and_lists():
+    assert set_dis_window.excluded_count("num_wann = 12\nexclude_bands = 1-10\n") == 10
+    assert set_dis_window.excluded_count("exclude_bands = 1-4,7\n") == 5
+    assert set_dis_window.excluded_count("num_wann = 12\n") == 0
+
+
+def test_gan_windows_account_for_the_excluded_3d_bands():
+    """Ga's 3d is in the valence: 18 occupied, 10 excluded, 8 left."""
+    text = ("     number of electrons       =        36.00\n"
+            "     number of Kohn-Sham states=           24\n"
+            "     highest occupied, lowest unoccupied level (ev):     6.0    7.0\n")
+    occupied, nbnd = set_dis_window.electron_count(text)
+    assert occupied == 18
+    win = "num_wann = 12\nexclude_bands = 1-10\nnum_bands = 14\ndis_froz_max = 1.0\ndis_win_max = 2.0\n"
+    n_excl = set_dis_window.excluded_count(win)
+    assert occupied - n_excl == 8
+    assert nbnd - n_excl == 14
