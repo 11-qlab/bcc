@@ -8,3 +8,5 @@ dist/
 results/*.json
 results/*.png
 *.npz
+qe/pseudo/
+qe/tmp/
